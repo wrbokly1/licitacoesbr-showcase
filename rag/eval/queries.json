@@ -1,0 +1,16 @@
+[
+ {"query": "pneus e câmaras de ar para a frota municipal", "relevant": "pneu"},
+ {"query": "equipamento para sedação de pacientes em cirurgia", "relevant": "anestesi"},
+ {"query": "gases medicinais para hospital", "relevant": "oxig[eê]nio"},
+ {"query": "materiais para consultório de dentista", "relevant": "odontol"},
+ {"query": "compra e conserto de aparelhos de climatização", "relevant": "ar.condicionado"},
+ {"query": "recolhimento e destinação final de lixo e entulho", "relevant": "res[ií]duos|coleta de lixo"},
+ {"query": "roupas esportivas personalizadas para atletas", "relevant": "uniforme"},
+ {"query": "abastecimento de gasolina e diesel dos veículos", "relevant": "combust[ií]ve"},
+ {"query": "asfalto e recapeamento de ruas", "relevant": "paviment|asfalt|recapeamento"},
+ {"query": "licença de programa de computador", "relevant": "software|licen[cç]a de uso"},
+ {"query": "compra de comida e cestas básicas", "relevant": "g[eê]neros aliment|cesta"},
+ {"query": "compra de remédios", "relevant": "(aquisi|fornecimento|registro).{0,60}medicament"},
+ {"query": "computadores, teclados e periféricos", "relevant": "inform[aá]tica|computador|notebook"},
+ {"query": "manutenção das luzes da cidade e enfeites de natal", "relevant": "ilumina[cç][aã]o (p[uú]blica|para decora)"}
+]

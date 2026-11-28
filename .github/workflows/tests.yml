@@ -42,3 +42,33 @@ jobs:
         run: docker build -t licitacoesbr-tests .
       - name: Run tests inside the container
         run: docker run --rm licitacoesbr-tests
+
+  rag:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+      RAG_MODEL_CACHE: ${{ github.workspace }}/.models
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache the embedding model
+        uses: actions/cache@v4
+        with:
+          path: .models
+          key: fastembed-paraphrase-multilingual-mpnet-base-v2
+      - run: pip install -r rag/requirements.txt
+      - name: Retrieval evaluation (FTS vs vector vs hybrid)
+        shell: bash  # explicit bash adds pipefail, so a failed eval is not hidden by tee
+        run: python rag/eval.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Smoke test of the CLI with a state filter
+        run: python rag/rag.py ask "pneus para a frota" --uf SP
