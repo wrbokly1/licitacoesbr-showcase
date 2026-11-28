@@ -1,4 +1,4 @@
-# LicitacoesBR — public procurement automation for Brazil
+# LicitacoesBR — a multi-agent system for public tenders in Brazil
 
 A multi-agent system that finds public tenders in Brazil, scores them, reads the tender documents with an LLM, and manages the conversation with suppliers until the bid. I designed and built it, and it runs every day.
 
@@ -75,7 +75,7 @@ LicitacoesBR es un sistema multiagente que hace cinco cosas:
 1. Busca licitaciones públicas en Brasil (PNCP y Compras.gov.br).
 2. Las filtra y las puntúa.
 3. Lee los pliegos con IA.
-4. Automatiza la conversación con proveedores por email y WhatsApp.
+4. Gestiona la conversación con proveedores por email y WhatsApp.
 5. Avisa por Telegram.
 
 Este repositorio es una **muestra**: tiene parte del código real, sin comentarios internos, credenciales, datos ni información de clientes. Por eso no corre solo.
