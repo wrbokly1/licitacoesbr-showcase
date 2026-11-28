@@ -1,0 +1,242 @@
+{
+  "uf": "",
+  "modalidade": "",
+  "valor_maximo": 0,
+  "meta_mensal": 0,
+  "meta_busca_min_pct": 0,
+  "score_minimo_fornecedor": 0,
+  "score_minimo_alerta": 0,
+  "margem_minima_pct": 0,
+  "margem_minima_com_credito_pct": 0,
+  "margem_minima_1_fornecedor_pct": 0,
+  "scan_intervalo_horas": 0,
+  "taxa_credito_mensal": 0,
+  "operacoes_ativas": false,
+  "autonomia_lance": {
+    "modo": "",
+    "limite_valor": 0,
+    "timeout_aprovacao": 0
+  },
+  "telegram": {
+    "bot_token": "",
+    "chat_id_admin": ""
+  },
+  "ghl": {
+    "location_id": "",
+    "api_key": "",
+    "api_base": "",
+    "api_version": "",
+    "tag_fornecedor": "",
+    "tag_cliente": "",
+    "sistema_contact_id": "",
+    "pipelines": {
+      "dispensas": {
+        "id": "",
+        "etapas": {
+          "detectada": "",
+          "analisada": "",
+          "fornecedor_ok": "",
+          "lance_aprovado": "",
+          "em_lance": "",
+          "aguardando_pagamento": "",
+          "ganha": "",
+          "perdida": ""
+        }
+      },
+      "pregoes": {
+        "id": "",
+        "etapas": {
+          "detectado": "",
+          "analisado": "",
+          "fornecedor_ok": "",
+          "habilitacao_ok": "",
+          "proposta_enviada": "",
+          "em_disputa": "",
+          "adjudicado": "",
+          "aguardando_pagamento": "",
+          "ganho": "",
+          "perdido": ""
+        }
+      }
+    },
+    "canal_padrao": "",
+    "tags": {
+      "fornecedor": "",
+      "transportadora": "",
+      "cotacao_fornecedor": "",
+      "cotacao_transportadora": "",
+      "sem_resposta_fornecedor": "",
+      "sem_resposta_transportadora": "",
+      "distribuidor_autorizado": "",
+      "distribuidor_em_validacao": "",
+      "distribuidor_validado": "",
+      "distribuidor_rechazado": "",
+      "fornecedor_ativo": "",
+      "fornecedor_inativo": ""
+    },
+    "custom_fields": {
+      "lb_oportunidade_id": "",
+      "lb_entrega_id": "",
+      "lb_cnpj": "",
+      "lb_produto": "",
+      "lb_quantidade": "",
+      "lb_municipio_entrega": "",
+      "lb_prazo_edital": "",
+      "lb_valor_referencia": "",
+      "lb_fase_negociacao": "",
+      "lb_preco_cotado": "",
+      "lb_prazo_cotado_dias": "",
+      "lb_faz_entrega_direta": "",
+      "lb_marca_modelo": "",
+      "lb_produto_transporte": "",
+      "lb_peso_kg": "",
+      "lb_volume_m3": "",
+      "lb_endereco_coleta": "",
+      "lb_endereco_entrega": "",
+      "lb_data_coleta": "",
+      "lb_valor_frete_cotado": "",
+      "lb_numero_nf": ""
+    },
+    "_nota_canal": ""
+  },
+  "goghl": {
+    "ativo": true,
+    "api_key": "",
+    "location_id": "",
+    "base_url": "",
+    "_nota": "",
+    "recepcao_ativa": true
+  },
+  "n8n": {
+    "base_url": "",
+    "api_key": "",
+    "_nota": ""
+  },
+  "supabase": {
+    "url": "",
+    "rest_base": "",
+    "service_role_key": "",
+    "_supabase_cloud_url": "",
+    "_migrado_local_em": "",
+    "_nota_rest_base": ""
+  },
+  "deepseek": {
+    "api_key": "",
+    "base_url": "",
+    "model_pro": "",
+    "model_flash": ""
+  },
+  "openrouter": {
+    "_nota": "",
+    "api_key": "",
+    "base_url": "",
+    "modelos": [],
+    "tasks_free": [],
+    "limite_dia": 0
+  },
+  "llm": {
+    "_nota": "",
+    "task_overrides": {}
+  },
+  "mei_limite_anual": 0,
+  "alerta_mei_pct": 0,
+  "rag": {
+    "enabled": true,
+    "top_k": 0,
+    "min_similarity": 0,
+    "nota_min_similarity": ""
+  },
+  "embeddings": {
+    "base_url": "",
+    "model": "",
+    "nota": ""
+  },
+  "portais": [],
+  "comprasnet": {
+    "usuario": "",
+    "senha": "",
+    "ativo": false,
+    "nota": ""
+  },
+  "correios": {
+    "usuario": "",
+    "senha": "",
+    "cartao_postagem": "",
+    "nota": ""
+  },
+  "monitor_sala": {
+    "reducao_agresivo_pct": 0,
+    "margem_minima_agresivo": 0,
+    "intervalo_polling_seg": 0,
+    "modo_defesa_cnpj_list": []
+  },
+  "paperclip": {
+    "url": "",
+    "api_key": "",
+    "nota": "",
+    "company_id": "",
+    "python_executable": ""
+  },
+  "scout": {
+    "pesos_score": {
+      "baseline_filtros_duros": 0,
+      "cercania_meta_max": 0,
+      "exclusiva_mei": 0,
+      "fornecedor_disponible": 0,
+      "orgao_cliente_bueno": 0,
+      "orgao_cliente_regular": 0,
+      "relanzada_deserta": 0,
+      "sin_concurrencia": 0,
+      "recurrente": 0
+    },
+    "score_minimo_guardar": 0,
+    "hunter_timeout_horas": 0,
+    "margem_minima_caso_a_pct": 0,
+    "margem_descarte_caso_a_pct": 0,
+    "margem_minima_caso_b_pct": 0,
+    "_obsoleto_score_meta_bonus_30pct": 0,
+    "_obsoleto_score_meta_bonus_50pct": 0,
+    "_obsoleto_score_meta_penalizacao_2x": 0
+  },
+  "orgaos": {
+    "rating_dispensa": {
+      "excelente_max_dias": 0,
+      "bom_max_dias": 0,
+      "regular_max_dias": 0
+    },
+    "rating_pregao": {
+      "excelente_max_dias": 0,
+      "bom_max_dias": 0,
+      "regular_max_dias": 0
+    },
+    "nota": ""
+  },
+  "triangulacao_nf": {
+    "aliquota_icms_rs_intraestadual": 0,
+    "aliquota_icms_interestadual_sudeste": 0,
+    "aliquota_icms_interestadual_demais": 0,
+    "nota": ""
+  },
+  "google": {
+    "places_api_key": "",
+    "search_api_key": "",
+    "search_cx": ""
+  },
+  "email": {
+    "smtp_password": "",
+    "imap_password": ""
+  },
+  "nfe_cert": {
+    "pfx_path": "",
+    "senha": ""
+  },
+  "atacadistas_login": {
+    "fornecedor.example.com.br": {
+      "usuario": "",
+      "senha": ""
+    }
+  },
+  "gemini": {
+    "api_key": ""
+  }
+}

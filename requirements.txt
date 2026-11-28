@@ -1,0 +1,8 @@
+openai>=1.0.0
+httpx>=0.24.0
+requests>=2.31.0
+reportlab>=4.0.0
+typst>=0.13
+pypdf>=4.0.0
+Pillow>=10.0.0
+markitdown[pdf,docx,xlsx,xls]>=0.1.6
