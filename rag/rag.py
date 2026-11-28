@@ -16,6 +16,7 @@ HERE = Path(__file__).parent
 MODEL = "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
 RRF_K = 60
 POOL = 50
+COMMON_DF = 0.05  # a term in more than 1 of every 20 tenders carries no signal for full-text search
 
 _embedder = None
 
@@ -60,12 +61,18 @@ def _vector_ids(conn, query: str, uf: str | None) -> list[str]:
 
 
 def _fts_ids(conn, query: str, uf: str | None) -> list[str]:
-    # OR the query terms: a natural-language question rarely has every word in the tender text.
+    # OR the query terms (a question rarely has every word of the tender), but drop terms found in more than
+    # COMMON_DF of the tenders: words like "compra" or "manutenção" match everything and drown the real hits.
+    # ponytail: ts_stat scans the whole table per query; materialize the common lexemes if the corpus grows.
     return [r[0] for r in conn.execute(
-        """WITH q AS (SELECT nullif(replace(plainto_tsquery('portuguese', %(q)s)::text, '&', '|'), '')::tsquery AS t)
+        """WITH common AS (SELECT word FROM ts_stat('SELECT fts FROM editais_rag')
+                           WHERE ndoc > %(df)s * (SELECT count(*) FROM editais_rag)),
+                q AS (SELECT string_agg(quote_literal(lex), ' | ')::tsquery AS t
+                      FROM unnest(tsvector_to_array(to_tsvector('portuguese', %(q)s))) AS lex
+                      WHERE lex NOT IN (SELECT word FROM common))
            SELECT id FROM editais_rag, q WHERE q.t IS NOT NULL AND fts @@ q.t AND (%(uf)s::text IS NULL OR uf = %(uf)s)
            ORDER BY ts_rank(fts, q.t) DESC LIMIT %(n)s""",
-        {"q": query, "uf": uf, "n": POOL})]
+        {"q": query, "uf": uf, "n": POOL, "df": COMMON_DF})]
 
 
 def rrf(*rankings: list[str]) -> list[str]:

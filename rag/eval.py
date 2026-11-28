@@ -9,7 +9,8 @@ import sys
 
 import rag
 
-FLOORS = {"hybrid": {"hit@5": 0.85, "mrr": 0.65}}
+# Floors sit one query (~0.07) below the measured hybrid run; hybrid must also never lose to vector-only.
+FLOORS = {"hybrid": {"hit@5": 0.79, "mrr": 0.70}}
 
 
 def metrics(conn, queries: list[dict], docs: list[dict], mode: str) -> dict:
@@ -36,6 +37,8 @@ def main() -> None:
         print(f"| {mode} | {m['hit@5']} | {m['recall@5']} | {m['mrr']} |")
     failed = [f"{mode} {k} {results[mode][k]} < {v}" for mode, f in FLOORS.items() for k, v in f.items()
               if results[mode][k] < v]
+    failed += [f"hybrid {k} {results['hybrid'][k]} < vector {results['vector'][k]}" for k in ("hit@5", "mrr")
+               if results["hybrid"][k] < results["vector"][k]]
     if failed:
         sys.exit("Below floor: " + "; ".join(failed))
 
