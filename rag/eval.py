@@ -10,7 +10,7 @@ import sys
 import rag
 
 # Floors sit one query (~0.07) below the measured hybrid run; hybrid must also never lose to vector-only.
-FLOORS = {"hybrid": {"hit@5": 0.79, "mrr": 0.70}}
+FLOORS = {"hybrid": {"hit@5": 0.79, "mrr": 0.74}}
 
 
 def metrics(conn, queries: list[dict], docs: list[dict], mode: str) -> dict:

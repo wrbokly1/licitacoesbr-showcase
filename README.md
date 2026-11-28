@@ -64,6 +64,7 @@ All counts are measured from the private repository:
 | `webapp/lib/*.ts` | Dashboard logic: margin and tax calculations, business days (with tests), LLM client |
 | `config.example.json` | The configuration shape, with empty values |
 | `scripts/tests/` | 7 regression suites from the private repo for business-code and category matching, plus `run_all.py` |
+| `rag/` | A retrieval demo over public tenders: pgvector and Portuguese full-text search, fused and measured in CI ([details](#retrieval-demo-rag)) |
 | `Dockerfile`, `.github/workflows/tests.yml` | Continuous integration: every push runs the tests on Python 3.11 and 3.12, the TypeScript tests on Node 22, and the same Python suite inside a Docker container |
 
 ## Tests and CI
@@ -83,6 +84,41 @@ docker build -t licitacoesbr-tests . && docker run --rm licitacoesbr-tests
 ```
 
 Each suite fails when the matching logic breaks. As a control, I forced the business-code match to always accept and the category match to return nothing: 6 of the 7 suites failed. The seventh covers product-sheet detection, which that change does not touch.
+
+## Retrieval demo (RAG)
+
+The production system finds tenders with hard filters and keywords. `rag/` shows the next step: a user asks in plain words ("compra de remédios") and gets the matching tenders, even when the tender uses different words ("aquisição de medicamentos").
+
+- **Data:** 384 real tenders from the public PNCP API (`rag/fetch_corpus.py`). Only public fields are kept.
+- **Store:** PostgreSQL with pgvector. Each tender gets a multilingual embedding (`paraphrase-multilingual-mpnet-base-v2`, run locally with fastembed) in an HNSW index, and a Portuguese full-text index.
+- **Search:** vector search and full-text search, fused with Reciprocal Rank Fusion. An optional filter narrows the results by state.
+- **Answer:** with a `DEEPSEEK_API_KEY`, an LLM writes the answer and cites each tender as `[n]`. Without one, the CLI prints the retrieved tenders.
+
+```bash
+export DATABASE_URL=postgresql://...      # Postgres with the vector extension
+pip install -r rag/requirements.txt
+python rag/rag.py ingest
+python rag/rag.py ask "pneus para a frota" --uf SP
+```
+
+### How it is measured
+
+`rag/eval.py` runs 14 questions written in other words than the tenders. Each question has a pattern that marks its correct tenders. The CI job `rag` loads the data into a `pgvector/pgvector:pg16` service and measures three modes:
+
+| mode | hit@5 | recall@5 | MRR |
+|---|---|---|---|
+| full-text | 0.79 | 0.46 | 0.74 |
+| vector | 0.86 | 0.50 | 0.66 |
+| hybrid | **0.86** | **0.61** | **0.81** |
+
+The job fails if hybrid drops below a floor or below vector-only.
+
+The first CI run caught a real problem: hybrid scored 0.79, below vector-only. Generic words such as "compra" and "manutenção" matched most tenders and pushed the real hits out of the top 5. Full-text search now ignores any term found in more than 5% of the tenders.
+
+**Limits.**
+- There are only 14 questions, and both the model and the 5% cutoff were chosen on them. These numbers show the method works; they are not a benchmark.
+- The questions are paraphrases on purpose, so the full-text baseline is low by design.
+- The correct answers come from patterns, so they carry some noise. For example, a vehicle tender that mentions air conditioning counts as an air-conditioning tender.
 
 ## How it was built
 
@@ -114,6 +150,12 @@ En esta muestra, cada cambio que se sube corre los tests solo en GitHub Actions:
 - 7 suites de Python, en las versiones 3.11 y 3.12;
 - los tests de TypeScript;
 - la misma suite de Python dentro de un contenedor Docker.
+
+La carpeta `rag/` tiene una demo de búsqueda con IA sobre 384 licitaciones públicas reales:
+
+- Combina búsqueda por significado (PostgreSQL con pgvector) con búsqueda por palabras en portugués.
+- Se mide sola en GitHub Actions con 14 preguntas.
+- La búsqueda combinada encuentra la licitación correcta entre las 5 primeras en el 86% de los casos, y la pone más arriba que las otras dos.
 
 Yo diseño la arquitectura, reviso cada cambio y lo verifico con datos reales. El código se escribe con un asistente de IA (Claude Code).
 
