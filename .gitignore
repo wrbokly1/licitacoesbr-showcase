@@ -8,3 +8,5 @@ node_modules/
 *.log
 .venv/
 .models/
+aws/function/fetch_corpus.py
+aws/.aws-sam/
