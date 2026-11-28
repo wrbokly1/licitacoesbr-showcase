@@ -72,3 +72,16 @@ jobs:
         run: python rag/eval.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Smoke test of the CLI with a state filter
         run: python rag/rag.py ask "pneus para a frota" --uf SP
+
+  aws:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install cfn-lint==1.*
+      - name: Lint the SAM template
+        run: cfn-lint aws/template.yaml
+      - name: Lambda handler test (fake PNCP and S3)
+        run: python aws/tests/test_handler.py
