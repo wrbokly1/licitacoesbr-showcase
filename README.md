@@ -1,5 +1,7 @@
 # LicitacoesBR — a multi-agent system for public tenders in Brazil
 
+[![tests](https://github.com/wrbokly1/licitacoesbr-showcase/actions/workflows/tests.yml/badge.svg)](https://github.com/wrbokly1/licitacoesbr-showcase/actions/workflows/tests.yml)
+
 A multi-agent system that finds public tenders in Brazil, scores them, reads the tender documents with an LLM, and manages the conversation with suppliers until the bid. I designed and built it, and it runs every day.
 
 > **This repository is a showcase.** It holds a selection of the real source code. Comments, credentials, data and client information were removed, and identifiers tied to the operating company were renamed to `operador`. It does not run on its own, because it needs the private database and the API keys. 🇪🇸 [Versión en español abajo](#español).
@@ -61,6 +63,26 @@ All counts are measured from the private repository:
 | `scripts/schema.sql` | Base database schema |
 | `webapp/lib/*.ts` | Dashboard logic: margin and tax calculations, business days (with tests), LLM client |
 | `config.example.json` | The configuration shape, with empty values |
+| `scripts/tests/` | 7 regression suites from the private repo for business-code and category matching, plus `run_all.py` |
+| `Dockerfile`, `.github/workflows/tests.yml` | Continuous integration: every push runs the tests on Python 3.11 and 3.12, the TypeScript tests on Node 22, and the same Python suite inside a Docker container |
+
+## Tests and CI
+
+The domain logic is pure functions, so its tests need no database or API keys. They run on GitHub Actions in three jobs:
+
+- **python:** compiles every module and runs `scripts/tests/run_all.py`.
+- **typescript:** runs `webapp/lib/dias-uteis.test.ts`.
+- **docker:** builds the image and runs the suite inside it as a non-root user.
+
+To run them locally:
+
+```bash
+python scripts/tests/run_all.py
+node --experimental-strip-types webapp/lib/dias-uteis.test.ts
+docker build -t licitacoesbr-tests . && docker run --rm licitacoesbr-tests
+```
+
+Each suite fails when the matching logic breaks. As a control, I forced the business-code match to always accept and the category match to return nothing: 6 of the 7 suites failed. The seventh covers product-sheet detection, which that change does not touch.
 
 ## How it was built
 
@@ -86,6 +108,12 @@ El proyecto completo tiene:
 - 214 archivos de tests;
 - un panel en Next.js con 66 páginas y 261 rutas de API;
 - 27 lanzadores de tareas programadas.
+
+En esta muestra, cada cambio que se sube corre los tests solo en GitHub Actions:
+
+- 7 suites de Python, en las versiones 3.11 y 3.12;
+- los tests de TypeScript;
+- la misma suite de Python dentro de un contenedor Docker.
 
 Yo diseño la arquitectura, reviso cada cambio y lo verifico con datos reales. El código se escribe con un asistente de IA (Claude Code).
 
